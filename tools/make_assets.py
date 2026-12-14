@@ -44,7 +44,10 @@ d.text((72, 420), "Instant quote · book online · live trip tracking · 24/7", 
 # runway lights
 for i in range(14):
     x = 72 + i * 34; d.ellipse((x - 4, 500 - 4, x + 4, 500 + 4), fill=(255, 210, 120))
-d.text((72, 548), "Built by Convo & Connect", font=fm, fill=(174, 184, 203))
+cc = Image.open(sys.argv[3]).convert("RGB").resize((40, 40), Image.LANCZOS)
+m = Image.new("L", (40, 40), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, 39, 39), 9, fill=255)
+img.paste(cc, (72, 540), m)
+d.text((124, 549), "Built by Convo & Connect", font=fm, fill=(214, 222, 234))
 img.save(f"{OUT}/og-image.png")
 img.convert("RGB").save(f"{OUT}/og-image.jpg", quality=86)
 print("assets ok")

@@ -2,7 +2,7 @@
 """Build Runway One into one self-contained index.html (zero setup: open it in a browser).
 Usage:  python3 build.py
 Sources stay modular in src/ and styles/; this script inlines them in order."""
-import json, re, sys, pathlib, re
+import json, re, sys, pathlib, base64
 
 ROOT = pathlib.Path(__file__).resolve().parent
 S = ROOT / "src"
@@ -25,7 +25,8 @@ def data_js():
     return ("/* generated from src/pricing.config.json, src/fleet.json, src/i18n/*.json */\n"
             f"window.RW_PRICING={json.dumps(pricing, ensure_ascii=False)};\n"
             f"window.RW_FLEET={json.dumps(fleet, ensure_ascii=False)};\n"
-            f"window.RW_I18N={json.dumps(i18n, ensure_ascii=False)};\n")
+            f"window.RW_I18N={json.dumps(i18n, ensure_ascii=False)};\n"
+            f"window.RW_CC_LOGO='data:image/jpeg;base64,{base64.b64encode((S / 'assets' / 'cc-logo.jpg').read_bytes()).decode()}';\n")
 
 def main():
     parts = []
@@ -69,15 +70,16 @@ def dist(site):
     html = html.replace('<meta name="theme-color"', f'<link rel="canonical" href="{site}/"><meta name="author" content="Convo &amp; Connect"><meta name="generator" content="Runway One by Convo &amp; Connect"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><link rel="preconnect" href="https://images.unsplash.com"><meta name="theme-color"')
     assert "onclick=" not in html
     (out / "index.html").write_text(html, encoding="utf-8")
+    shutil.copy(S / "assets" / "cc-logo.jpg", out / "assets" / "cc-logo.jpg")
     hero = ROOT.parent / "img" / "og-src.jpg"
-    subprocess.run(["python3", str(ROOT / "tools" / "make_assets.py"), str(out / "assets"), str(hero)], check=True)
+    subprocess.run(["python3", str(ROOT / "tools" / "make_assets.py"), str(out / "assets"), str(hero), str(S / "assets" / "cc-logo.jpg")], check=True)
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /ops\nSitemap: {site}/sitemap.xml\n")
     urls = ["", "fleet", "services", "corporate", "book", "my-trips", "before-after", "credits"]
     (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{site}/{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     (out / "site.webmanifest").write_text(json.dumps({"name": "Runway Bus Rental", "short_name": "Runway", "start_url": "/", "display": "standalone", "background_color": "#0B1426", "theme_color": "#0B1426",
         "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png"}, {"src": "/assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, indent=1))
     (out / "404.html").write_text(f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Off the runway · Runway Bus Rental</title><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/{cssn}"></head>
-<body style="min-height:100svh;display:grid;place-items:center;text-align:center;padding:24px"><main><p class="mono" style="color:var(--amber);letter-spacing:.2em">GATE 404</p><h1>This stand is empty.</h1><p class="muted">The page you asked for isn't on our board.</p><p style="margin-top:22px"><a class="btn" href="/">Back to departures</a> <a class="btn ghost" href="/#book">Get a quote</a></p><p class="tiny dim" style="margin-top:40px">Runway One · built by <a href="https://convoandconnect.com">Convo &amp; Connect</a></p></main></body></html>''')
+<body style="min-height:100svh;display:grid;place-items:center;text-align:center;padding:24px"><main><p class="mono" style="color:var(--amber);letter-spacing:.2em">GATE 404</p><h1>This stand is empty.</h1><p class="muted">The page you asked for isn't on our board.</p><p style="margin-top:22px"><a class="btn" href="/">Back to departures</a> <a class="btn ghost" href="/#book">Get a quote</a></p><p class="tiny dim" style="margin-top:40px;display:flex;gap:8px;align-items:center;justify-content:center"><img src="/assets/cc-logo.jpg" width="22" height="22" alt="" style="border-radius:6px">Runway One · built by <a href="https://convoandconnect.com">Convo &amp; Connect</a></p></main></body></html>''')
     csp = ("default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
            "font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://*.supabase.co; "
            "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests")

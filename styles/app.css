@@ -458,7 +458,7 @@ nav.main a.btn:hover{background:var(--amber2)}
 .cc-id em{font-style:normal;font-size:12px;color:var(--muted)}
 .cc-who{margin:0;display:grid;gap:2px;font-size:13px;color:var(--muted)}
 .cc-who a{color:var(--muted)}.cc-who a:hover{color:#E9A55A}
-.ccmark{flex:none;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+.ccmark{flex:none;display:block;border-radius:10px;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 4px 16px rgba(0,0,0,.35)}
 .cc-panel{border-radius:var(--r2)}
 .cc-panel .cc-band{margin-top:0}
 .cc-panel>p{margin:12px 4px 0;max-width:760px}

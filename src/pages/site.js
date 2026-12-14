@@ -30,7 +30,7 @@
   };
 
   /* ---------- Convo & Connect build credit ---------- */
-  RW.ccMark = (sz = 34) => `<svg class="ccmark" width="${sz}" height="${sz}" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#F4EFE6"/><path d="M21 15.5a9.5 9.5 0 1 0 0 17" fill="none" stroke="#0B1426" stroke-width="4.2" stroke-linecap="round"/><path d="M33 15.5a9.5 9.5 0 1 0 0 17" fill="none" stroke="#D9822B" stroke-width="4.2" stroke-linecap="round"/><circle cx="24" cy="24" r="2.4" fill="#0B1426"/></svg>`;
+  RW.ccMark = (sz = 34) => `<img class="ccmark" src="${window.RW_CC_LOGO || "/assets/cc-logo.jpg"}" width="${sz}" height="${sz}" alt="" decoding="async">`;
   RW.builtBy = (kind = "foot") => {
     const c = RW.cfg.credit;
     if (kind === "chip") return `<a class="cc-chip" href="https://${c.site}" rel="noopener" aria-label="${esc(t("credit", { by: c.by }))}">${RW.ccMark(20)}<span>${esc(t("cc.built"))} <b>${esc(c.by)}</b></span></a>`;
