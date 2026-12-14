@@ -1,0 +1,34 @@
+{
+  "_note": "SAMPLE RATES for preview, seeded from mid-points of published Dubai market ranges (AED, excl. VAT). These are NOT Runway's prices. Runway sets real rates in Ops → Settings → Rates; set sample:false on each vehicle once confirmed.",
+  "currency": "AED",
+  "vatPct": 5,
+  "rates": {
+    "kia-carnival": { "sample": true, "airport": 400, "transfer": 340, "hourly": 85,  "half": 405, "full": 675,  "extraHour": 95,  "perKm": 2,   "interEmirate": 150, "monthly": 9000 },
+    "hyundai-h1":   { "sample": true, "airport": 400, "transfer": 340, "hourly": 85,  "half": 405, "full": 675,  "extraHour": 95,  "perKm": 2,   "interEmirate": 150, "monthly": 9000 },
+    "viano":        { "sample": true, "airport": 520, "transfer": 440, "hourly": 110, "half": 525, "full": 880,  "extraHour": 125, "perKm": 2.5, "interEmirate": 200, "monthly": 11500 },
+    "hiace":        { "sample": true, "airport": 475, "transfer": 405, "hourly": 100, "half": 480, "full": 800,  "extraHour": 110, "perKm": 2.5, "interEmirate": 200, "monthly": 11000 },
+    "sprinter":     { "sample": true, "airport": 750, "transfer": 640, "hourly": 135, "half": 660, "full": 1100, "extraHour": 150, "perKm": 3.5, "interEmirate": 300, "monthly": 16000 },
+    "coaster":      { "sample": true, "airport": 750, "transfer": 640, "hourly": 135, "half": 660, "full": 1100, "extraHour": 150, "perKm": 3.5, "interEmirate": 300, "monthly": 16000 },
+    "rosa":         { "sample": true, "airport": 750, "transfer": 640, "hourly": 135, "half": 660, "full": 1100, "extraHour": 150, "perKm": 3.5, "interEmirate": 300, "monthly": 16000 },
+    "bus35":        { "sample": true, "airport": 825, "transfer": 700, "hourly": 160, "half": 780, "full": 1300, "extraHour": 175, "perKm": 4,   "interEmirate": 350, "monthly": 20000 },
+    "bus53":        { "sample": true, "airport": 1050,"transfer": 890, "hourly": 190, "half": 960, "full": 1600, "extraHour": 210, "perKm": 5,   "interEmirate": 450, "monthly": 24000 }
+  },
+  "includedKm": { "airport": 60, "transfer": 40, "perHour": 20, "half": 120, "full": 250, "interEmirate": 160, "cityDubai": 120, "cityAbuDhabi": 330 },
+  "minHours": 4,
+  "eventMinHours": 5,
+  "halfDayHours": 5,
+  "fullDayHours": 10,
+  "night": { "start": "22:00", "end": "06:00", "pct": 15 },
+  "peakDates": [
+    { "date": "2026-12-24", "pct": 15, "label": "Christmas Eve" },
+    { "date": "2026-12-31", "pct": 25, "label": "New Year's Eve" },
+    { "date": "2027-01-01", "pct": 20, "label": "New Year's Day" }
+  ],
+  "extras": { "childSeat": 50, "meetGreet": 75, "water": 30, "waiting": 100, "decor": 350, "arabicDriver": 75 },
+  "estimates": { "salikPerGate": 4, "kmPerGate": 18, "airportParking": 30, "eventParking": 40 },
+  "contract": { "daysPerMonth": 26, "tripsPerDayIncluded": 2, "extraTripPct": 35, "bands": [
+    { "minMonths": 1,  "discountPct": 0 },
+    { "minMonths": 6,  "discountPct": 5 },
+    { "minMonths": 12, "discountPct": 10 }
+  ] }
+}

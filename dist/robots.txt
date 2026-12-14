@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /ops
+Sitemap: https://runway-one.vercel.app/sitemap.xml

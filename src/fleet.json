@@ -1,0 +1,33 @@
+{
+  "_note": "Cleaned-up fleet from runwaybusrental.com (the site's own numbers conflict). Editable. Feature flags render only when confirmed:true. Photo slots take Runway's real photos via data-src.",
+  "vehicles": [
+    { "id": "kia-carnival", "name": "Kia Carnival", "name_ar": "كيا كرنفال", "seats": 7, "bags": 2, "make": "Kia Carnival", "class": "van",
+      "bestFor": ["Airport runs for families", "Executive pickups", "Small groups"], "bestFor_ar": ["رحلات المطار للعائلات", "استقبال كبار الضيوف", "المجموعات الصغيرة"],
+      "features": { "ac": false, "usb": false, "wifi": false }, "photos": ["", "", ""] },
+    { "id": "hyundai-h1", "name": "7/8-seater Previa / H1", "name_ar": "بريفيا / H1 بسعة 7-8 مقاعد", "seats": 8, "bags": 2, "make": "Hyundai H1 / Toyota Previa", "class": "van",
+      "bestFor": ["Hotel transfers", "Family day trips", "Small teams"], "bestFor_ar": ["التوصيل للفنادق", "رحلات العائلة اليومية", "الفرق الصغيرة"],
+      "features": { "ac": false, "usb": false, "wifi": false }, "photos": ["", "", ""] },
+    { "id": "viano", "name": "Mercedes Viano (VIP)", "name_ar": "مرسيدس فيانو (VIP)", "seats": 8, "bags": 2, "make": "Mercedes-Benz Viano", "class": "van",
+      "bestFor": ["VIP guests", "Executive roadshows", "Wedding parties"], "bestFor_ar": ["كبار الضيوف", "جولات رجال الأعمال", "حفلات الأعراس"],
+      "features": { "ac": false, "usb": false, "wifi": false }, "photos": ["", "", ""] },
+    { "id": "hiace", "name": "14-seater Hiace High Roof", "name_ar": "هايس سقف عالٍ 14 مقعدًا", "seats": 14, "bags": 10, "make": "Toyota Hiace", "class": "minivan",
+      "bestFor": ["Groups with luggage", "Staff shuttles", "City tours"], "bestFor_ar": ["المجموعات مع الأمتعة", "نقل الموظفين", "جولات المدينة"],
+      "features": { "ac": false, "usb": false, "wifi": false }, "photos": ["", "", ""] },
+    { "id": "sprinter", "name": "Mercedes Sprinter 13/16/19", "name_ar": "مرسيدس سبرينتر 13/16/19", "seats": 19, "bags": 7, "make": "Mercedes-Benz Sprinter", "class": "minibus",
+      "bestFor": ["Corporate groups", "Event shuttles", "Abu Dhabi tours"], "bestFor_ar": ["مجموعات الشركات", "نقل ضيوف الفعاليات", "جولات أبوظبي"],
+      "features": { "ac": false, "usb": false, "wifi": false }, "photos": ["", "", ""] },
+    { "id": "coaster", "name": "30-seater Coaster", "name_ar": "كوستر 30 مقعدًا", "seats": 30, "bags": 4, "make": "Toyota Coaster", "class": "minibus",
+      "bestFor": ["Staff and labour runs", "School routes", "Light-luggage groups"], "bestFor_ar": ["نقل الموظفين والعمال", "المسارات المدرسية", "المجموعات بأمتعة خفيفة"],
+      "features": { "ac": false, "usb": false, "wifi": false }, "photos": ["", "", ""] },
+    { "id": "rosa", "name": "34-seater Rosa", "name_ar": "روزا 34 مقعدًا", "seats": 34, "bags": 15, "make": "Mitsubishi Rosa", "class": "minibus",
+      "bestFor": ["Tour groups", "Airport groups with bags", "Excursions"], "bestFor_ar": ["المجموعات السياحية", "مجموعات المطار مع الأمتعة", "الرحلات"],
+      "features": { "ac": false, "usb": false, "wifi": false }, "photos": ["", "", ""] },
+    { "id": "bus35", "name": "35-seater Luxury Bus (A/C and non-A/C)", "name_ar": "حافلة فاخرة 35 مقعدًا (مكيفة وغير مكيفة)", "seats": 35, "bags": 20, "make": "Higer", "class": "bus",
+      "bestFor": ["Conference groups", "Inter-emirate trips", "Labour contracts"], "bestFor_ar": ["مجموعات المؤتمرات", "الرحلات بين الإمارات", "عقود نقل العمال"],
+      "features": { "ac": false, "usb": false, "wifi": false }, "photos": ["", "", ""] },
+    { "id": "bus53", "name": "50-53-seater Luxury Coach", "name_ar": "حافلة فاخرة 50-53 مقعدًا", "seats": 53, "bags": 40, "make": "Higer", "class": "coach",
+      "bestFor": ["Large airport groups", "Weddings and events", "Full-day excursions"], "bestFor_ar": ["مجموعات المطار الكبيرة", "الأعراس والفعاليات", "رحلات اليوم الكامل"],
+      "features": { "ac": false, "usb": false, "wifi": false }, "photos": ["", "", ""] }
+  ],
+  "_slot37": "37-seaters (King Long, Yutong, Sunwin, Mercedes) are mentioned on the site. Add here once confirmed: { \"id\": \"bus37\", \"name\": \"37-seater Bus\", \"seats\": 37, \"bags\": 20, \"class\": \"bus\", ... } and a matching rates entry in pricing.config.json."
+}
