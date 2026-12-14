@@ -82,7 +82,7 @@ def dist(site):
            "font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://*.supabase.co; "
            "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests")
     cfg = {"cleanUrls": True, "trailingSlash": False,
-        "rewrites": [{"source": f"/({'|'.join(ROUTES)})", "destination": "/index.html"}, {"source": "/(fleet|service)-:slug", "destination": "/index.html"}],
+        "rewrites": [{"source": f"/:route({'|'.join(ROUTES)})", "destination": "/"}, {"source": "/fleet-:slug", "destination": "/"}, {"source": "/service-:slug", "destination": "/"}],
         "headers": [
             {"source": "/(.*)", "headers": [{"key": "Content-Security-Policy", "value": csp}, {"key": "X-Content-Type-Options", "value": "nosniff"}, {"key": "Referrer-Policy", "value": "strict-origin-when-cross-origin"},
                 {"key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(self), payment=(self)"}, {"key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload"}, {"key": "X-Frame-Options", "value": "DENY"}]},

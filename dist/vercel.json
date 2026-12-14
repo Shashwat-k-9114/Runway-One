@@ -3,12 +3,16 @@
  "trailingSlash": false,
  "rewrites": [
   {
-   "source": "/(fleet|services|corporate|my-trips|track|book|ops|before-after|credits|how|faq|contact)",
-   "destination": "/index.html"
+   "source": "/:route(fleet|services|corporate|my-trips|track|book|ops|before-after|credits|how|faq|contact)",
+   "destination": "/"
   },
   {
-   "source": "/(fleet|service)-:slug",
-   "destination": "/index.html"
+   "source": "/fleet-:slug",
+   "destination": "/"
+  },
+  {
+   "source": "/service-:slug",
+   "destination": "/"
   }
  ],
  "headers": [
